@@ -8,4 +8,14 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    resolve: {
+        alias: {
+            '@images': '/resources/images',
+            '@rcImg': '/resources/images/redcell',
+            '@techImg': '/resources/images/surveillance/technical',
+            '@physImg': '/resources/images/surveillance/physical',
+            '@logos': '/resources/images/logos',
+            '@banners': '/resources/images/banners',
+        },
+    }
 });

@@ -1,8 +1,17 @@
 <?php
 
+use App\Http\Controllers\InquiryController;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome');
+Route::get('/', function () {
+    return view('welcome', [
+        'categories' => Category::all()
+    ]);
+});
+
+Route::post('/inquiry', [InquiryController::class, 'store'])->name('inquiry.store');
+
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
